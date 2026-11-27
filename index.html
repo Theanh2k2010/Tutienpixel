@@ -1,97 +1,82 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#100d22">
-  <meta name="description" content="Tiên Lộ: game nhập vai tu tiên pixel thế giới mở chạy trên trình duyệt mobile.">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <title>Tiên Lộ - Pixel Cultivation RPG</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#100b1d">
+<title>Tiên Lộ — Pixel Tu Tiên</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0d1019;color:#f6edcf;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}
+#app{height:100dvh;width:100%;display:flex;flex-direction:column;max-width:620px;margin:auto;background:#131320;position:relative;overflow:hidden;border-inline:1px solid #372b4d}
+header{z-index:4;padding:7px 9px;background:linear-gradient(180,#26183b,#171326);border-bottom:2px solid #a68b51;display:flex;gap:8px;align-items:center}
+.portrait{width:54px;height:54px;border:2px solid #d9bb70;border-radius:8px;background:#332852;display:grid;place-items:center;font-size:30px;box-shadow:inset 0 0 0 2px #7864a2}
+.stats{flex:1;min-width:0;font-size:11px}.nameRow{font-weight:800;color:#ffdf8a;font-size:14px;display:flex;justify-content:space-between}.bars{height:9px;border-radius:5px;background:#30293d;margin:3px 0;overflow:hidden;border:1px solid #55445f}.bar{height:100%;transition:width .2s}.hp{background:linear-gradient(90deg,#d63b51,#ff7485)}.qi{background:linear-gradient(90deg,#2187b9,#56d6ec)}.exp{background:linear-gradient(90deg,#8d4bd8,#d5a7ff)}.stats small{display:flex;justify-content:space-between;color:#d9d0e7}.topbtn{background:#2a2041;border:1px solid #8872b1;color:#fff;border-radius:7px;padding:8px 7px;font-size:11px;min-width:48px;height:54px}
+#scene{flex:1;position:relative;min-height:0;background:#1c302a}canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+#quest{position:absolute;top:9px;left:9px;right:9px;background:#251b3bdc;border:2px solid #9d84c6;border-radius:9px;padding:9px;font-size:12px;display:none;z-index:3;box-shadow:0 3px 0 #100b19}
+#quest strong{color:#ffe28a}#quest button{float:right;background:#5b3d8c;color:white;border:1px solid #d1b4ff;border-radius:5px;padding:6px 12px;font-weight:bold}
+#toast{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);background:#201639eF;border:2px solid #73d9e6;border-radius:12px;padding:12px 16px;text-align:center;font-weight:700;z-index:5;display:none;max-width:90%}
+#bottom{z-index:4;background:linear-gradient(180,#1b1529,#120e1d);border-top:2px solid #8c71b4;padding:7px 8px calc(8px + env(safe-area-inset-bottom));}
+.quick{display:flex;gap:6px;justify-content:space-between;margin-bottom:6px}.quick button,.actions button,.nav button{border:1px solid #9176b5;background:linear-gradient(#39295c,#211638);color:#f5edff;border-radius:8px;font-weight:700;box-shadow:inset 0 1px #b5a0d6,0 2px #0a0712}
+.quick button{flex:1;padding:8px 2px;font-size:11px}.actions{display:flex;align-items:center;gap:7px}.pad{display:grid;grid-template-columns:repeat(3,39px);grid-template-rows:repeat(3,39px);gap:3px;flex:1}.pad button{font-size:18px}.pad .empty{visibility:hidden}.actionsRight{display:flex;gap:5px}.actionsRight button{height:83px;width:64px;font-size:11px}.actionsRight .attack{width:82px;background:linear-gradient(#a95624,#63321b);border-color:#ffd26b;font-size:16px}.nav{display:flex;gap:4px;margin-top:6px}.nav button{flex:1;padding:7px 2px;font-size:10px}
+#modal{position:absolute;inset:0;background:#080812e8;z-index:10;display:grid;place-items:center;padding:18px}.card{width:min(100%,420px);background:linear-gradient(145deg,#34224f,#171126);border:2px solid #c5a35d;border-radius:15px;padding:18px;box-shadow:0 0 0 3px #49375f}.card h1{margin:0;color:#ffdf8a;font-size:23px;text-align:center}.card p{text-align:center;color:#d4c9e8;font-size:13px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choices button,.start{padding:11px;background:#382756;color:#fff;border:1px solid #c7a5f5;border-radius:8px;font-weight:bold}.choices button.selected{border:2px solid #ffdf8a;background:#6a478e}.start{width:100%;margin-top:12px;background:linear-gradient(#9b692c,#603b1c);border-color:#ffd478;font-size:16px}
+@media(min-width:480px){#app{max-width:540px}.portrait{width:60px;height:60px}}
+</style>
 </head>
-<body>
-  <main id="app" aria-label="Game Tiên Lộ">
-    <canvas id="world" aria-label="Bản đồ game"></canvas>
-    <div class="scene-shade"></div>
-
-    <header class="hud-top">
-      <section class="profile-card panel">
-        <div class="avatar" id="avatar">☯</div>
-        <div class="profile-info">
-          <div class="name-line"><strong id="playerName">Đạo hữu</strong><span class="realm-chip" id="realmChip">Luyện Khí 1</span></div>
-          <div class="power-line"><span class="sword-icon">⚔</span><b id="power">120</b><span class="level-text" id="levelText">Cấp 1</span></div>
-          <div class="meter-row"><span class="meter-label">HP</span><div class="meter hp"><i id="hpBar"></i></div><small id="hpText">300/300</small></div>
-          <div class="meter-row"><span class="meter-label">Khí</span><div class="meter qi"><i id="qiBar"></i></div><small id="qiText">20/100</small></div>
-          <div class="meter-row"><span class="meter-label">EXP</span><div class="meter exp"><i id="xpBar"></i></div><small id="xpText">0%</small></div>
-        </div>
-      </section>
-      <section class="top-buttons">
-        <button class="icon-button panel" data-action="map" aria-label="Bản đồ"><span>🗺</span><small>Bản đồ</small></button>
-        <button class="icon-button panel" data-action="menu" aria-label="Menu"><span>☰</span><small>Menu</small></button>
-        <button class="icon-button panel" data-action="settings" aria-label="Cài đặt"><span>⚙</span><small>Cài đặt</small></button>
-      </section>
-    </header>
-
-    <section class="quest-strip panel" id="questStrip" data-action="quests">
-      <div class="quest-emblem">✦</div>
-      <div class="quest-copy"><strong id="questTitle">Nhiệm vụ tân thủ</strong><small id="questDesc">Đánh bại 3 yêu thú gần thôn</small></div>
-      <b class="quest-progress" id="questProgress">0/3</b>
-    </section>
-
-    <div class="zone-info"><span class="weather-dot"></span><span id="zoneName">Thôn Thanh Trúc</span><span class="zone-time" id="dayTime">Đêm • Có tuyết</span></div>
-    <div class="mini-map panel" id="miniMap" data-action="map" aria-label="Mở bản đồ">
-      <canvas id="miniCanvas" width="110" height="76"></canvas>
-      <span class="mini-label">TIỂU BẢN ĐỒ</span>
-    </div>
-
-    <div class="left-rail">
-      <button class="rail-button panel" data-action="cultivation"><span>☯</span><small>Tu luyện</small></button>
-      <button class="rail-button panel" data-action="bag"><span>🎒</span><small>Túi đồ</small></button>
-      <button class="rail-button panel" data-action="skills"><span>✧</span><small>Kỹ năng</small></button>
-      <button class="rail-button panel" data-action="sect"><span>🏯</span><small>Tông môn</small></button>
-    </div>
-
-    <div class="target-banner" id="targetBanner" hidden></div>
-    <div class="floating-hint" id="floatingHint">Chạm vào quái để chọn mục tiêu</div>
-
-    <section class="bottom-ui">
-      <div class="combat-log panel" id="combatLog" aria-live="polite">
-        <p><span class="log-system">[Tiên lộ]</span> Thiên địa linh khí đang hội tụ...</p>
-      </div>
-      <div class="control-row">
-        <div class="movement-pad" aria-label="Điều khiển di chuyển">
-          <button class="move-key up" data-dir="up" aria-label="Đi lên">▲</button>
-          <button class="move-key left" data-dir="left" aria-label="Sang trái">◀</button>
-          <button class="move-key center" data-action="interact" aria-label="Tương tác">✦</button>
-          <button class="move-key right" data-dir="right" aria-label="Sang phải">▶</button>
-          <button class="move-key down" data-dir="down" aria-label="Đi xuống">▼</button>
-        </div>
-        <div class="combat-controls">
-          <button class="auto-button panel" id="autoButton" data-action="auto"><span>⟳</span><small>Auto farm</small><b id="autoState">Tắt</b></button>
-          <div class="skill-pair">
-            <button class="skill-button panel" data-action="skill"><span id="skillGlyph">✦</span><small id="skillName">Tuyệt kỹ</small></button>
-            <button class="skill-button panel" data-action="pill"><span>🧪</span><small>Hồi khí</small></button>
-          </div>
-          <button class="attack-button" data-action="attack"><span>⚔</span><b>ĐÁNH</b></button>
-        </div>
-      </div>
-      <nav class="quickbar panel">
-        <button data-action="quests"><span>📜</span><small>Nhiệm vụ</small></button>
-        <button data-action="market"><span>🪙</span><small>Thương hội</small></button>
-        <button data-action="cultivate"><span>☯</span><small>Ngồi thiền</small></button>
-        <button data-action="zones"><span>🌏</span><small>Khu vực</small></button>
-        <button data-action="achievements"><span>🏆</span><small>Thành tựu</small></button>
-      </nav>
-    </section>
-
-    <div class="currency-pill panel"><span>✧</span><b id="stoneCount">35</b><small>Linh thạch</small></div>
-    <div id="modalRoot" class="modal-root" hidden></div>
-    <div id="toast" class="toast" role="status"></div>
-  </main>
-  <script src="game.js" defer></script>
-</body>
-</html>
+<body><div id="app">
+<header><div class="portrait" id="avatar">🧙</div><div class="stats"><div class="nameRow"><span id="playerName">Đạo hữu</span><span id="realm">Luyện Khí 1</span></div><div>HP <span id="hpTxt">100/100</span></div><div class="bars"><div id="hpBar" class="bar hp" style="width:100%"></div></div><small>Khí <span id="qiTxt">100/100</span></small><div class="bars"><div id="qiBar" class="bar qi" style="width:100%"></div></div><small>EXP <span id="expTxt">0%</span></small><div class="bars"><div id="expBar" class="bar exp" style="width:0%"></div></div></div><button class="topbtn" onclick="showToast('Bản đồ: Thôn Thanh Trúc · Rừng Linh · Hang Sói')">🗺<br>Bản đồ</button><button class="topbtn" onclick="showToast('Menu: Tu luyện, nhiệm vụ, túi đồ, cài đặt')">☰<br>Menu</button></header>
+<div id="scene"><canvas id="game"></canvas><div id="quest"><strong>📜 Nhiệm vụ: Hạ 3 Linh Thỏ</strong><span id="questProgress"> 0/3</span><button id="acceptBtn" onclick="acceptQuest()">Nhận nhiệm vụ</button></div><div id="toast"></div></div>
+<div id="bottom"><div class="quick"><button onclick="meditate()">☯ Tu luyện</button><button onclick="showInventory()">🎒 Túi đồ</button><button onclick="skill()">✦ Kỹ năng</button><button onclick="showToast('Thôn Thanh Trúc · Rừng Linh · Hang Sói')">🌏 Khu vực</button></div><div class="actions"><div class="pad"><button class="empty"></button><button data-dir="up">▲</button><button class="empty"></button><button data-dir="left">◀</button><button onclick="interact()">✦</button><button data-dir="right">▶</button><button class="empty"></button><button data-dir="down">▼</button><button class="empty"></button></div><div class="actionsRight"><button onclick="toggleAuto()">Auto<br><span id="autoTxt">Tắt</span></button><button onclick="skill()">Kỹ<br>năng</button><button class="attack" onclick="attack()">⚔<br>ĐÁNH</button></div></div><div class="nav"><button onclick="openQuest()">📜 Nhiệm vụ</button><button onclick="showToast('Thương hội: Linh thạch 85 · Đang mở rộng')">🪙 Thương hội</button><button onclick="showToast('Thiền định giúp hồi khí nhanh hơn')">☯ Thiền</button><button onclick="showToast('Bạn đang ở Thôn Thanh Trúc')">🌲 Khu vực</button></div></div>
+<div id="modal"><div class="card"><h1>☁ TIÊN LỘ ☁</h1><p>Hành trình vạn giới · Pixel RPG</p><p>Chọn giới tính và đạo tu của bạn</p><div class="choices" id="gender"><button class="selected" data-val="Nam">Nam ♂</button><button data-val="Nữ">Nữ ♀</button></div><p>Đạo tu</p><div class="choices" id="class"><button class="selected" data-val="Kiếm tu">⚔ Kiếm tu</button><button data-val="Phàm nhân">Phàm nhân</button><button data-val="Quỷ tu">☠ Quỷ tu</button><button data-val="Độc tu">☘ Độc tu</button><button data-val="Đan tu">⚗ Đan tu</button><button data-val="Cung tu">🏹 Cung tu</button></div><button class="start" onclick="startGame()">Bắt đầu nhập thế</button></div></div>
+</div>
+<script>
+const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+const W=480,H=720,TS=32;let scale=1,camX=0,camY=0;
+function resize(){let r=canvas.getBoundingClientRect();canvas.width=Math.max(320,Math.floor(r.width*devicePixelRatio));canvas.height=Math.max(400,Math.floor(r.height*devicePixelRatio));scale=canvas.width/W;} // corrected below
+resize();window.addEventListener('resize',resize);
+let seed=2197;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+const tiles=[];for(let y=0;y<65;y++)for(let x=0;x<65;x++){let n=rnd();tiles.push({x,y,c:n<.10?'#254338':n<.28?'#2b4b3b':n<.45?'#31513d':'#365642',detail:rnd()})}
+let player={x:960,y:960,hp:100,maxhp:100,qi:100,maxqi:100,exp:0,lv:1,realm:1,dir:1,atk:12,gender:'Nam',cls:'Kiếm tu',name:'Đạo hữu',inv:{'Linh thạch':85},kills:0};let mobs=[],npc=[],drops=[],questAccepted=false,auto=false,started=false,toastTimer=0;
+function spawn(){mobs=[];let names=['Linh thỏ','Slime mộc','Sói xám','Tinh linh lá'];for(let i=0;i<16;i++){let x=700+rnd()*650,y=700+rnd()*650;mobs.push({x,y,hp:25+Math.floor(rnd()*20),max:40,name:names[i%names.length],type:i%4,alive:true,aggro:false,cd:0})}npc=[{x:1050,y:870,name:'Trưởng thôn',type:0},{x:900,y:1060,name:'Đan sư',type:1},{x:1180,y:1130,name:'Thủ vệ',type:2}]}
+spawn();
+function draw(){let sx=canvas.width/W;ctx.setTransform(sx,0,0,sx,0,0);ctx.clearRect(0,0,W,H);camX=player.x-W/2;camY=player.y-H/2;
+ // grass field and decorative path
+ for(let y=Math.floor(camY/TS)-1;y<Math.floor((camY+H)/TS)+2;y++)for(let x=Math.floor(camX/TS)-1;x<Math.floor((camX+W)/TS)+2;x++){let px=x*TS-camX,py=y*TS-camY;ctx.fillStyle=tiles[((Math.abs(y)%65)*65+Math.abs(x)%65)]?.c||'#30513e';ctx.fillRect(px,py,TS,TS);let v=(Math.abs(x*31+y*17)%9);if(v===0){ctx.fillStyle='#56704c';ctx.fillRect(px+7,py+8,2,2);ctx.fillRect(px+23,py+24,2,2)}if(v===4){ctx.fillStyle='#203c32';ctx.fillRect(px+13,py+17,3,3)}}
+ // winding path
+ ctx.fillStyle='#68533d';ctx.fillRect(0,310-camY, W,38);ctx.fillRect(205-camX,0,40,H);ctx.fillStyle='#897158';ctx.fillRect(0,310-camY,W,3);
+ // village props trees, rocks
+ for(let i=0;i<40;i++){let x=(i*137%1400)+350,y=(i*191%1400)+350,px=x-camX,py=y-camY;if(px<-70||px>W+70||py<-80||py>H+80)continue;drawTree(px,py,i)}
+ // NPCs
+ for(let n of npc)drawPerson(n.x-camX,n.y-camY,n.type,true,n.name);
+ // drops
+ drops.forEach(d=>{ctx.fillStyle='#ffd66b';ctx.fillRect(d.x-camX-5,d.y-camY-5,10,10);ctx.fillStyle='#fff5bd';ctx.fillRect(d.x-camX-2,d.y-camY-2,4,4)});
+ // monsters
+ mobs.forEach(m=>{if(!m.alive)return;drawMonster(m.x-camX,m.y-camY,m.type);if(m.hp<m.maxhp){ctx.fillStyle='#221522';ctx.fillRect(m.x-camX-14,m.y-camY-24,28,4);ctx.fillStyle='#e94b59';ctx.fillRect(m.x-camX-14,m.y-camY-24,28*m.hp/m.maxhp,4)}});
+ drawPerson(player.x-camX,player.y-camY,player.cls==='Cung tu'?4:0,false,player.name);
+ // attack visual
+ if(flash>0){ctx.strokeStyle='#fff5a0';ctx.lineWidth=3;ctx.beginPath();ctx.arc(player.x-camX+player.dir*24,player.y-camY,28, -1.1,1.1);ctx.stroke()}
+ // minimap-ish compass
+ ctx.fillStyle='#e9d28b';ctx.font='12px system-ui';ctx.fillText('Thôn Thanh Trúc · Rừng Linh',10,18);ctx.fillStyle='#b9e8f0';ctx.fillText('Đêm · Linh khí '+Math.floor(player.qi)+'%',10,36);
+ requestAnimationFrame(draw)}
+function drawTree(x,y,i){let palette=['#a85b78','#d5a64d','#b96d3e','#477b65'];let col=palette[i%4];ctx.fillStyle='#513e31';ctx.fillRect(x-5,y+10,10,22);ctx.fillStyle='#203b2c';ctx.fillRect(x-24,y-8,48,28);ctx.fillStyle=col;ctx.fillRect(x-20,y-26,40,30);ctx.fillRect(x-28,y-16,16,22);ctx.fillRect(x+12,y-16,16,22);ctx.fillStyle=i%2?'#f0c878':'#e4a4bf';ctx.fillRect(x-12,y-20,5,5);ctx.fillRect(x+8,y-5,4,4)}
+function drawPerson(x,y,type,npcFlag,name){let skin='#e7b48a',hair='#2b243a',robe='#4265a8';if(npcFlag){robe=type===0?'#d1a25a':type===1?'#64a87d':'#798ba9';hair=type===0?'#4a2c21':'#34344a'}else robe=player.cls==='Quỷ tu'?'#753b55':player.cls==='Độc tu'?'#367d63':player.cls==='Đan tu'?'#b85e42':player.cls==='Cung tu'?'#4b8c61':'#4265a8';
+let px=Math.round(x),py=Math.round(y);ctx.fillStyle='#18251d';ctx.fillRect(px-8,py+12,16,5);ctx.fillStyle=robe;ctx.fillRect(px-7,py-2,14,18);ctx.fillRect(px-10,py+2,5,11);ctx.fillRect(px+5,py+2,5,11);ctx.fillStyle=skin;ctx.fillRect(px-6,py-13,12,12);ctx.fillStyle=hair;ctx.fillRect(px-7,py-17,14,5);ctx.fillRect(px-8,py-14,3,6);ctx.fillRect(px+5,py-14,3,6);ctx.fillStyle='#29243a';ctx.fillRect(px-3,py-8,2,2);ctx.fillRect(px+2,py-8,2,2);ctx.fillStyle='#d9c6f3';ctx.fillRect(px-7,py+15,5,4);ctx.fillRect(px+2,py+15,5,4);if(!npcFlag){ctx.fillStyle='#f5db8b';ctx.fillRect(px-12,py-23,24,3)}}
+function drawMonster(x,y,t){let px=Math.round(x),py=Math.round(y);if(t===0){ctx.fillStyle='#7b9a61';ctx.fillRect(px-12,py-8,24,18);ctx.fillRect(px-9,py-15,7,10);ctx.fillRect(px+3,py-15,7,10);ctx.fillStyle='#fff';ctx.fillRect(px-7,py-3,4,4);ctx.fillRect(px+3,py-3,4,4);ctx.fillStyle='#382d26';ctx.fillRect(px-5,py-2,2,2);ctx.fillRect(px+5,py-2,2,2)}else if(t===1){ctx.fillStyle='#45a77d';ctx.fillRect(px-13,py-12,26,22);ctx.fillRect(px-8,py-18,16,7);ctx.fillStyle='#d5ffb5';ctx.fillRect(px-6,py-3,4,4);ctx.fillRect(px+3,py-3,4,4)}else if(t===2){ctx.fillStyle='#4a4c57';ctx.fillRect(px-13,py-8,26,17);ctx.fillRect(px-10,py-17,7,12);ctx.fillRect(px+4,py-17,7,12);ctx.fillStyle='#ef6b70';ctx.fillRect(px-7,py-4,4,3);ctx.fillRect(px+4,py-4,4,3)}else{ctx.fillStyle='#75c7a5';ctx.fillRect(px-8,py-12,16,22);ctx.fillRect(px-14,py-3,8,5);ctx.fillRect(px+6,py-3,8,5);ctx.fillStyle='#d4fff1';ctx.fillRect(px-4,py-7,3,3);ctx.fillRect(px+3,py-7,3,3)}ctx.fillStyle='#19281f';ctx.fillRect(px-9,py+10,6,3);ctx.fillRect(px+4,py+10,6,3)}
+let flash=0;draw();
+function updateHud(){document.querySelector('#hpTxt').textContent=Math.ceil(player.hp)+'/'+player.maxhp;document.querySelector('#hpBar').style.width=player.hp/player.maxhp*100+'%';document.querySelector('#qiTxt').textContent=Math.floor(player.qi)+'/'+player.maxqi;document.querySelector('#qiBar').style.width=player.qi/player.maxqi*100+'%';document.querySelector('#expTxt').textContent=Math.floor(player.exp)+'%';document.querySelector('#expBar').style.width=player.exp+'%';document.querySelector('#realm').textContent='Luyện Khí '+player.realm+'/9';document.querySelector('#questProgress').textContent=' '+Math.min(player.kills,3)+'/3'}
+function startGame(){let gender=document.querySelector('#gender .selected').dataset.val,cls=document.querySelector('#class .selected').dataset.val;player.gender=gender;player.cls=cls;player.name='Theanh2k';document.querySelector('#playerName').textContent=player.name;document.querySelector('#avatar').textContent=gender==='Nam'?'🧙':'🧝';document.querySelector('#modal').style.display='none';document.querySelector('#quest').style.display='block';started=true;showToast('Chào mừng đạo hữu! Chạm quái để chọn mục tiêu.')}
+document.querySelectorAll('#gender button,#class button').forEach(b=>b.onclick=()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')});
+function showToast(t){let e=document.querySelector('#toast');e.textContent=t;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',1800)}
+function acceptQuest(){questAccepted=true;document.querySelector('#acceptBtn').textContent='Đã nhận';document.querySelector('#acceptBtn').disabled=true;showToast('Đã nhận nhiệm vụ: Hạ 3 Linh thỏ!')}
+function openQuest(){document.querySelector('#quest').style.display='block';showToast(questAccepted?'Tiến độ nhiệm vụ: '+Math.min(player.kills,3)+'/3':'Bấm Nhận nhiệm vụ để bắt đầu')}
+function closestMob(){return mobs.filter(m=>m.alive).sort((a,b)=>dist(player,a)-dist(player,b))[0]}function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function attack(){if(!started)return;let m=closestMob();if(!m||dist(player,m)>90){showToast('Không có quái gần! Hãy di chuyển tới mục tiêu.');return}flash=1;setTimeout(()=>flash=0,160);m.hp-=player.atk;showToast('⚔ Đánh trúng '+m.name+'! -'+player.atk);if(m.hp<=0){m.alive=false;player.kills++;player.exp+=18;player.qi=Math.min(player.maxqi,player.qi+8);player.inv['Linh thạch']+=3+Math.floor(rnd()*5);drops.push({x:m.x,y:m.y});showToast('✨ Hạ '+m.name+' · +18 EXP · +Linh thạch');if(player.exp>=100){player.exp-=100;player.lv++;player.realm=Math.min(9,player.realm+1);player.maxhp+=12;player.hp=player.maxhp;player.atk+=3;showToast('🎉 Đột phá! Luyện Khí '+player.realm)} }else{m.aggro=true}updateHud()}
+function skill(){if(player.qi<15){showToast('Không đủ khí!');return}player.qi-=15;let m=closestMob();if(m&&dist(player,m)<130){m.hp-=player.atk*2;showToast('✦ Kiếm khí bùng nổ!');if(m.hp<=0){m.alive=false;player.kills++;player.exp+=20;player.inv['Linh thạch']+=8}}else showToast('Kiếm khí lan ra quanh thân!');updateHud()}
+function meditate(){player.qi=Math.min(player.maxqi,player.qi+22);player.hp=Math.min(player.maxhp,player.hp+10);showToast('Tu luyện: hồi HP và Khí');updateHud()}
+function toggleAuto(){auto=!auto;document.querySelector('#autoTxt').textContent=auto?'Bật':'Tắt';showToast(auto?'Tự động săn quái đã bật':'Đã tắt auto farm')}
+function showInventory(){showToast('🎒 Linh thạch: '+player.inv['Linh thạch']+' · EXP '+Math.floor(player.exp)+'%')}
+function interact(){let n=npc.sort((a,b)=>dist(player,a)-dist(player,b))[0];if(n&&dist(player,n)<90){showToast(n.name+': Đạo hữu cần nhận nhiệm vụ? Mở Nhiệm vụ phía dưới.')}else{let d=drops.find(x=>dist(player,x)<55);if(d){drops.splice(drops.indexOf(d),1);player.inv['Linh thạch']+=5;showToast('Nhặt được 5 Linh thạch!')}else showToast('Không có gì để tương tác gần đây.')}}
+function move(dx,dy){if(!started)return;player.x=Math.max(80,Math.min(1900,player.x+dx));player.y=Math.max(80,Math.min(1900,player.y+dy));if(dx)player.dir=Math.sign(dx)}
+const held={};function tick(){if(started){let dx=(held.right?1:0)-(held.left?1:0),dy=(held.down?1:0)-(held.up?1:0);if(dx||dy){let len=Math.hypot(dx,dy);move(dx/len*3,dy/len*3)}mobs.forEach(m=>{if(!m.alive)return;let d=dist(player,m);if(d<210){m.x+=(player.x-m.x)/Math.max(d,1)*.6;m.y+=(player.y-m.y)/Math.max(d,1)*.6;if(d<34&&Math.random()<.025){player.hp=Math.max(0,player.hp-4);showToast('Bạn bị quái đánh -4 HP');if(player.hp<=0){player.hp=player.maxhp;player.x=960;player.y=960;showToast('Bạn trọng thương, được đưa về thôn')}}}else{m.x+=Math.sin(Date.now()/1000+m.type)*.25;m.y+=Math.cos(Date.now()/1000+m.type)*.25}});if(auto){let m=closestMob();if(m&&dist(player,m)<95)attack();else if(m){move((m.x-player.x)/Math.max(dist(player,m),1)*2,(m.y-player.y)/Math.max(dist(player,m),1)*2)}}updateHud()}requestAnimationFrame(tick)}tick();
+document.querySelectorAll('[data-dir]').forEach(b=>{let d=b.dataset.dir;b.addEventListener('pointerdown',e=>{e.preventDefault();held[d]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>held[d]=false))});
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase(),d={w:'up',arrowup:'up',s:'down',arrowdown:'down',a:'left',arrowleft:'left',d:'right',arrowright:'right'}[k];if(d){held[d]=true;e.preventDefault()}if(k===' '){attack();e.preventDefault()}if(k==='e')interact()});window.addEventListener('keyup',e=>{let d={w:'up',arrowup:'up',s:'down',arrowdown:'down',a:'left',arrowleft:'left',d:'right',arrowright:'right'}[e.key.toLowerCase()];if(d)held[d]=false});
+updateHud();
+</script></body></html>
