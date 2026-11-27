@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#100d22">
+  <meta name="description" content="Tiên Lộ: game nhập vai tu tiên pixel thế giới mở chạy trên trình duyệt mobile.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Tiên Lộ - Pixel Cultivation RPG</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" aria-label="Game Tiên Lộ">
+    <canvas id="world" aria-label="Bản đồ game"></canvas>
+    <div class="scene-shade"></div>
+
+    <header class="hud-top">
+      <section class="profile-card panel">
+        <div class="avatar" id="avatar">☯</div>
+        <div class="profile-info">
+          <div class="name-line"><strong id="playerName">Đạo hữu</strong><span class="realm-chip" id="realmChip">Luyện Khí 1</span></div>
+          <div class="power-line"><span class="sword-icon">⚔</span><b id="power">120</b><span class="level-text" id="levelText">Cấp 1</span></div>
+          <div class="meter-row"><span class="meter-label">HP</span><div class="meter hp"><i id="hpBar"></i></div><small id="hpText">300/300</small></div>
+          <div class="meter-row"><span class="meter-label">Khí</span><div class="meter qi"><i id="qiBar"></i></div><small id="qiText">20/100</small></div>
+          <div class="meter-row"><span class="meter-label">EXP</span><div class="meter exp"><i id="xpBar"></i></div><small id="xpText">0%</small></div>
+        </div>
+      </section>
+      <section class="top-buttons">
+        <button class="icon-button panel" data-action="map" aria-label="Bản đồ"><span>🗺</span><small>Bản đồ</small></button>
+        <button class="icon-button panel" data-action="menu" aria-label="Menu"><span>☰</span><small>Menu</small></button>
+        <button class="icon-button panel" data-action="settings" aria-label="Cài đặt"><span>⚙</span><small>Cài đặt</small></button>
+      </section>
+    </header>
+
+    <section class="quest-strip panel" id="questStrip" data-action="quests">
+      <div class="quest-emblem">✦</div>
+      <div class="quest-copy"><strong id="questTitle">Nhiệm vụ tân thủ</strong><small id="questDesc">Đánh bại 3 yêu thú gần thôn</small></div>
+      <b class="quest-progress" id="questProgress">0/3</b>
+    </section>
+
+    <div class="zone-info"><span class="weather-dot"></span><span id="zoneName">Thôn Thanh Trúc</span><span class="zone-time" id="dayTime">Đêm • Có tuyết</span></div>
+    <div class="mini-map panel" id="miniMap" data-action="map" aria-label="Mở bản đồ">
+      <canvas id="miniCanvas" width="110" height="76"></canvas>
+      <span class="mini-label">TIỂU BẢN ĐỒ</span>
+    </div>
+
+    <div class="left-rail">
+      <button class="rail-button panel" data-action="cultivation"><span>☯</span><small>Tu luyện</small></button>
+      <button class="rail-button panel" data-action="bag"><span>🎒</span><small>Túi đồ</small></button>
+      <button class="rail-button panel" data-action="skills"><span>✧</span><small>Kỹ năng</small></button>
+      <button class="rail-button panel" data-action="sect"><span>🏯</span><small>Tông môn</small></button>
+    </div>
+
+    <div class="target-banner" id="targetBanner" hidden></div>
+    <div class="floating-hint" id="floatingHint">Chạm vào quái để chọn mục tiêu</div>
+
+    <section class="bottom-ui">
+      <div class="combat-log panel" id="combatLog" aria-live="polite">
+        <p><span class="log-system">[Tiên lộ]</span> Thiên địa linh khí đang hội tụ...</p>
+      </div>
+      <div class="control-row">
+        <div class="movement-pad" aria-label="Điều khiển di chuyển">
+          <button class="move-key up" data-dir="up" aria-label="Đi lên">▲</button>
+          <button class="move-key left" data-dir="left" aria-label="Sang trái">◀</button>
+          <button class="move-key center" data-action="interact" aria-label="Tương tác">✦</button>
+          <button class="move-key right" data-dir="right" aria-label="Sang phải">▶</button>
+          <button class="move-key down" data-dir="down" aria-label="Đi xuống">▼</button>
+        </div>
+        <div class="combat-controls">
+          <button class="auto-button panel" id="autoButton" data-action="auto"><span>⟳</span><small>Auto farm</small><b id="autoState">Tắt</b></button>
+          <div class="skill-pair">
+            <button class="skill-button panel" data-action="skill"><span id="skillGlyph">✦</span><small id="skillName">Tuyệt kỹ</small></button>
+            <button class="skill-button panel" data-action="pill"><span>🧪</span><small>Hồi khí</small></button>
+          </div>
+          <button class="attack-button" data-action="attack"><span>⚔</span><b>ĐÁNH</b></button>
+        </div>
+      </div>
+      <nav class="quickbar panel">
+        <button data-action="quests"><span>📜</span><small>Nhiệm vụ</small></button>
+        <button data-action="market"><span>🪙</span><small>Thương hội</small></button>
+        <button data-action="cultivate"><span>☯</span><small>Ngồi thiền</small></button>
+        <button data-action="zones"><span>🌏</span><small>Khu vực</small></button>
+        <button data-action="achievements"><span>🏆</span><small>Thành tựu</small></button>
+      </nav>
+    </section>
+
+    <div class="currency-pill panel"><span>✧</span><b id="stoneCount">35</b><small>Linh thạch</small></div>
+    <div id="modalRoot" class="modal-root" hidden></div>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>
